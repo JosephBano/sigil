@@ -1,0 +1,97 @@
+name: CI
+
+# Article V.16 of the CONSTITUTION: a green CI is a merge condition. No "it's a tiny change"
+# exceptions. Both long-lived branches are protected and require this workflow.
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+# Least privilege: CI only ever needs to read the repository.
+permissions:
+  contents: read
+
+# A new push to a PR makes the previous run irrelevant.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  CI: true
+
+jobs:
+  build-and-test:
+    name: Build & test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Build.props') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Restore
+        run: dotnet restore
+
+      # Warnings are errors (Directory.Build.props), so this also gates code quality.
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Lint (dotnet format)
+        run: dotnet format --verify-no-changes --no-restore
+
+      # Integration tests use Testcontainers; the ubuntu runner ships a Docker daemon.
+      - name: Test
+        run: dotnet test --no-build --configuration Release --logger "trx;LogFileName=results.trx" --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults/
+          if-no-files-found: ignore
+
+  # The determinism test is the project's sacred test (Article II.8). It runs inside the
+  # suite above, but it gets its own job so a failure is unmissable in the checks list
+  # and can never be confused with an unrelated red test.
+  determinism:
+    name: Determinism (sacred test)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore tests/Sigil.Rendering.Tests
+
+      # Phase 1b introduces the [Trait("Category", "Determinism")] tests this filter targets.
+      #
+      # HONEST CAVEAT: `dotnet test --filter` exits 0 when it matches nothing, so until
+      # Phase 1b this job passes vacuously. That is acceptable now (there is no render
+      # pipeline to protect yet) but it must not survive Phase 1b, or a typo in the trait
+      # name would silence the project's sacred test forever. Making this job fail on
+      # "zero determinism tests found" is an explicit Phase 1b deliverable.
+      - name: Run determinism tests
+        run: |
+          dotnet test tests/Sigil.Rendering.Tests \
+            --configuration Release \
+            --filter "Category=Determinism"

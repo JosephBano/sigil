@@ -1,0 +1,7 @@
+@Sigil.Api_HostAddress = http://localhost:5208
+
+# Liveness. The template and issuance endpoints arrive in Phase 2 and Phase 3.
+GET {{Sigil.Api_HostAddress}}/health
+Accept: application/json
+
+###

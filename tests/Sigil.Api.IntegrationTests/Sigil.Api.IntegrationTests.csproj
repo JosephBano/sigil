@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    End-to-end HTTP flows. Phase 2 adds Microsoft.AspNetCore.Mvc.Testing
+    (WebApplicationFactory) + Testcontainers.PostgreSql here, so these tests
+    require a running Docker daemon.
+    Shared settings and the xunit harness live in /Directory.Build.props.
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sigil.Api\Sigil.Api.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.27" />
+  </ItemGroup>
+
+</Project>

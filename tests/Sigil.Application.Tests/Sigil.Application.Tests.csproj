@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Use-case tests against test doubles of the port interfaces. No real infrastructure.
+    Shared settings and the xunit harness live in /Directory.Build.props.
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sigil.Application\Sigil.Application.csproj" />
+    <ProjectReference Include="..\..\src\Sigil.Domain\Sigil.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

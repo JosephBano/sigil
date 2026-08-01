@@ -1,0 +1,42 @@
+name: ✨ Propuesta
+description: Sugerir una funcionalidad o un cambio de diseño
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de escribir: revisa `docs/ROADMAP.md` y su sección **anti-roadmap**.
+        Sigil dice "no" a propósito a bastantes cosas — blockchain, gestor documental
+        completo, WYSIWYG como fundamento del MVP, microservicios.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qué problema resuelve
+      description: Empieza por el problema, no por la solución.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Si hay dos opciones razonables, esto probablemente necesite un ADR.
+
+  - type: checkboxes
+    id: soul-check
+    attributes:
+      label: Filtro de SOUL.md
+      description: Las cuatro preguntas de `docs/SOUL.md` — "Cómo usar este documento".
+      options:
+        - label: Sirve a la promesa central (reproducibilidad y verificabilidad)
+        - label: Está dentro de lo que Sigil es, y no en la lista de lo que no es
+        - label: Es la solución más simple que resuelve el problema real
+        - label: Una sola persona puede mantenerla

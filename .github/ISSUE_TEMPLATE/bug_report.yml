@@ -1,0 +1,65 @@
+name: 🐛 Bug
+description: Algo no se comporta como debería
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportarlo. Si el bug afecta al determinismo del render o a la
+        verificación de un documento emitido, dilo en el título: son prioridad máxima.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Qué pasó
+      description: Comportamiento observado.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Qué esperabas
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Cómo reproducirlo
+      description: |
+        Pasos numerados. Si aplica, incluye el JSON de plantilla y los datos mínimos
+        que lo disparan — **sin datos reales ni personales**.
+      placeholder: |
+        1. Publico esta plantilla: ...
+        2. Emito con estos datos: ...
+        3. El PDF sale con ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área afectada
+      options:
+        - Sigil.Rendering (motor, binds, estilos)
+        - Sigil.Domain / Sigil.Application (casos de uso)
+        - Sigil.Infrastructure (EF Core, QR, hashing)
+        - Sigil.Api (endpoints)
+        - client (Angular)
+        - Documentación
+        - No lo sé
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Versión / commit
+      placeholder: v0.2.0 o el SHA del commit
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto adicional
+      description: Logs, stack traces, sistema operativo, versión de .NET.

@@ -1,0 +1,68 @@
+## .NET
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+*.sln.docstates
+project.lock.json
+project.fragment.lock.json
+artifacts/
+.dotnet/
+*.nupkg
+*.snupkg
+
+## Rider / Visual Studio / VS Code
+.vs/
+.idea/
+*.DotSettings.user
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+## Test results and coverage
+[Tt]est[Rr]esult*/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+
+## Verify snapshot testing
+# *.verified.* files ARE committed on purpose: they are the approved baseline.
+# *.received.* files are the output of a failing run and must never be committed.
+*.received.*
+*.received/
+
+## Node / Angular (client/, from Phase 4)
+node_modules/
+client/dist/
+client/.angular/
+npm-debug.log*
+yarn-error.log*
+
+## Secrets and local configuration (Article VII.21 of the CONSTITUTION)
+# appsettings.Development.json IS committed: it holds shared, non-secret dev defaults.
+# Real secrets go to `dotnet user-secrets` (stored outside the repo) or the environment.
+*.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+*.pfx
+*.p12
+
+## OS noise
+.DS_Store
+Thumbs.db
+*~

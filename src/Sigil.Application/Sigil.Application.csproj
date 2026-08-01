@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Use cases and port interfaces (ITemplateRepository, IPdfRenderer, IClock).
+    Article I.1: knows Domain only. No concrete infrastructure.
+    Shared settings live in /Directory.Build.props.
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\Sigil.Domain\Sigil.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

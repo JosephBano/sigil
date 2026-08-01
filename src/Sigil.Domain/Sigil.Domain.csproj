@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Article I.1: Domain references NOTHING. No EF Core, no ASP.NET, no Sigil.Rendering.
+    This file having no ItemGroup is the point — keep it that way.
+    Shared settings live in /Directory.Build.props.
+  -->
+
+</Project>

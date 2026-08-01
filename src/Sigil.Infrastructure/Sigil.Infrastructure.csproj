@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    EF Core, repositories, QR generation, hashing, and the thin IPdfRenderer adapter
+    over Sigil.Rendering (ADR-0005). No business logic here.
+    Shared settings live in /Directory.Build.props.
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\Sigil.Application\Sigil.Application.csproj" />
+    <ProjectReference Include="..\Sigil.Domain\Sigil.Domain.csproj" />
+    <ProjectReference Include="..\Sigil.Rendering\Sigil.Rendering.csproj" />
+  </ItemGroup>
+
+</Project>

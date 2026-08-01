@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ADR-0005: this is a PURE library, not an application layer.
+    It must NEVER reference another Sigil project, EF Core, ASP.NET, or a DI container.
+    Only QuestPDF and the .NET base library. Guard this on every PR.
+  -->
+
+  <PropertyGroup>
+    <!-- Shared settings live in /Directory.Build.props — do not duplicate them here. -->
+    <PackageId>Sigil.Rendering</PackageId>
+    <Description>Deterministic PDF rendering from declarative JSON document templates.</Description>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="QuestPDF" Version="2026.7.2" />
+  </ItemGroup>
+
+</Project>

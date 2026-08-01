@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Article IV.14: these tests must never need infrastructure. No database, no Docker.
+    Phase 1 adds Verify.Xunit + PDFtoImage here for visual snapshot testing.
+    Shared settings and the xunit harness live in /Directory.Build.props.
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sigil.Rendering\Sigil.Rendering.csproj" />
+  </ItemGroup>
+
+</Project>
