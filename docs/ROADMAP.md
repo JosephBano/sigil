@@ -32,10 +32,10 @@ Estado: 🔵 pendiente · 🟡 en progreso · ✅ completada
 
 Se parte en dos mitades porque es, con diferencia, la fase más grande: la primera no produce ni un byte de PDF y es testeable en milisegundos; la segunda es donde entra QuestPDF.
 
-### Fase 1a — El modelo, sin PDF de por medio
+### Fase 1a — El modelo, sin PDF de por medio 🟡
 
-- [ ] Modelos del árbol de plantilla (records polimórficos con discriminador `type`)
-- [ ] Deserialización y validación estructural del JSON de plantilla
+- [x] Modelos del árbol de plantilla (records polimórficos con discriminador `type`)
+- [x] Deserialización y validación estructural del JSON de plantilla
 - [ ] `StyleCatalog` v1 (JSON fijo) y `ApplyStyle`
 - [ ] `RenderContext` con resolución de binds (paths anidados, scope de `item.`)
 - [ ] Validación completa de binds pre-render (reporta todos los faltantes de una vez)

@@ -79,13 +79,28 @@ dotnet run --project src/Sigil.Api     # Swagger en /swagger, health en /health
 
 Los tests de integración usan Testcontainers a partir de la Fase 2: requieren Docker corriendo.
 
+## Demo: leer una plantilla de informe
+
+La [plantilla de ejemplo](examples/inspection-report.template.json) muestra un informe ficticio
+con una sección, un repetidor y un bloque de firmas. Para ejecutar el ejemplo sin API, Docker ni base de datos:
+
+```bash
+dotnet test tests/Sigil.Rendering.Tests --filter FullyQualifiedName~TemplateParserTests
+```
+
+`TemplateParser.Parse(json)` transforma un objeto raíz con `nodes` en un árbol tipado e
+inmutable. Las secciones y los repetidores agrupan nodos en `children`. Los campos usan
+`bind`; dentro de un repetidor, `item.` apunta al elemento actual. Los errores estructurales
+indican la ruta del problema, por ejemplo `$.nodes[2].children[0].bind`.
+Esta demo todavía no resuelve los datos ni los estilos, genera PDFs ni verifica emisiones.
+
 ## Documentación
 
 Empieza por [SOUL.md](docs/SOUL.md) para entender qué es y qué no es este proyecto, y [ARCHITECTURE.md](docs/ARCHITECTURE.md) para el diseño técnico. Toda decisión relevante está registrada en [docs/adr/](docs/adr/).
 
 ## Estado
 
-🟡 **Fase 0 — fundaciones.** El esqueleto, el CI y la documentación están en pie; el motor de renderizado es lo siguiente. Ver el [ROADMAP](docs/ROADMAP.md) para el plan de fases.
+🟡 **Fase 0 — fundaciones.** El esqueleto, el CI y la documentación están en pie. El primer paso del motor, la lectura de plantillas JSON, ya está disponible; la generación de PDF todavía no. Ver el [ROADMAP](docs/ROADMAP.md) para el plan de fases.
 
 ## Licencia
 
