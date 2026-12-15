@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    { "type": "header", "content": "Informe de inspección (demo)", "styleRef": "title" },
+    { "type": "paragraph", "content": "Ejemplo con datos ficticios. No es un documento emitido." },
+    {
+      "type": "section",
+      "title": "Resultados",
+      "children": [
+        { "type": "field", "bind": "inspection.site" },
+        {
+          "type": "repeater",
+          "bind": "inspection.findings",
+          "children": [
+            { "type": "field", "bind": "item.description" }
+          ]
+        }
+      ]
+    },
+    { "type": "signatureBlock", "labels": ["Elaborado por", "Revisado por"] }
+  ]
+}
