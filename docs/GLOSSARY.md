@@ -33,6 +33,12 @@ Nodo visual con líneas de firma y etiquetas (Elaborado por, Aprobado por…). E
 **Bind**
 Referencia declarada en un nodo hacia una clave de los datos de entrada (`"bind": "titulo_informe"`). Soporta paths anidados con puntos y el scope `item.` dentro de repetidores. Un bind que no resuelve detiene la generación (nunca se renderiza vacío en silencio).
 
+**Contexto de render (`RenderContext`)**
+Resuelve los binds contra el JSON raíz o contra el elemento actual para `item.`. Un repetidor anidado resuelve su propio bind desde el contexto padre antes de que sus hijos reciban el nuevo elemento. Los binds sin `item.` siempre se resuelven desde la raíz.
+
+**Validación pre-render (`BindValidator`)**
+Recorre el árbol de plantilla y reúne todos los errores de binds detectables, en orden de nodos y filas. Un campo requiere un valor existente y no nulo; la interpretación del valor corresponde al render. Un repetidor requiere un array: si falta o es inválido, se indica una vez y no se evalúan sus hijos; un array vacío no tiene hijos que validar. Cada diagnóstico indica el bind, su ruta en los datos y su ruta en la plantilla.
+
 **Contenido fijo (`Content`)**
 Texto que pertenece a la plantilla misma (no varía entre documentos), en contraposición al contenido variable que llega por bind.
 

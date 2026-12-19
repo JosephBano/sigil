@@ -37,8 +37,8 @@ Se parte en dos mitades porque es, con diferencia, la fase más grande: la prime
 - [x] Modelos del árbol de plantilla (records polimórficos con discriminador `type`)
 - [x] Deserialización y validación estructural del JSON de plantilla
 - [ ] `StyleCatalog` v1 (JSON fijo) y `ApplyStyle`
-- [ ] `RenderContext` con resolución de binds (paths anidados, scope de `item.`)
-- [ ] Validación completa de binds pre-render (reporta todos los faltantes de una vez)
+- [x] `RenderContext` con resolución de binds (paths anidados, scope de `item.`)
+- [x] Validación completa de binds pre-render (reporta todos los faltantes de una vez)
 - [ ] Derivación automática del schema de datos de una plantilla
 - [ ] Suite completa de unit tests (binds, validación, schema)
 
