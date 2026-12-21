@@ -79,20 +79,25 @@ dotnet run --project src/Sigil.Api     # Swagger en /swagger, health en /health
 
 Los tests de integración usan Testcontainers a partir de la Fase 2: requieren Docker corriendo.
 
-## Demo: leer una plantilla de informe
+## Demo: validar los datos de un informe
 
-La [plantilla de ejemplo](examples/inspection-report.template.json) muestra un informe ficticio
-con una sección, un repetidor y un bloque de firmas. Para ejecutar el ejemplo sin API, Docker ni base de datos:
+La [plantilla de ejemplo](examples/inspection-report.template.json) describe un informe ficticio.
+`TemplateParser.Parse(json)` convierte la plantilla en un árbol tipado e inmutable;
+`BindValidator.Validate(template, data)` recibe los datos como `JsonElement` y devuelve
+todos los errores de binds en una sola llamada. Por ejemplo, los
+[datos incompletos de la demo](examples/inspection-report.incomplete-data.json) producen:
+
+- `$.inspection.site`: falta la propiedad.
+- `$.inspection.findings[1].description`: falta la descripción de la segunda fila.
+- `$.inspection.findings[2].description`: la descripción de la tercera fila es nula.
+
+Cada error también indica la ruta del bind en la plantilla. Ejecuta la demo sin API, Docker ni base de datos:
 
 ```bash
-dotnet test tests/Sigil.Rendering.Tests --filter FullyQualifiedName~TemplateParserTests
+dotnet test tests/Sigil.Rendering.Tests --filter FullyQualifiedName~BindValidatorTests
 ```
 
-`TemplateParser.Parse(json)` transforma un objeto raíz con `nodes` en un árbol tipado e
-inmutable. Las secciones y los repetidores agrupan nodos en `children`. Los campos usan
-`bind`; dentro de un repetidor, `item.` apunta al elemento actual. Los errores estructurales
-indican la ruta del problema, por ejemplo `$.nodes[2].children[0].bind`.
-Esta demo todavía no resuelve los datos ni los estilos, genera PDFs ni verifica emisiones.
+La demo todavía no aplica estilos, genera PDFs ni verifica emisiones.
 
 ## Documentación
 

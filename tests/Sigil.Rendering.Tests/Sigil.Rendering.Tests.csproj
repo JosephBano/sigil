@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <None Include="../../examples/inspection-report.template.json" Link="inspection-report.template.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../examples/inspection-report.incomplete-data.json" Link="inspection-report.incomplete-data.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\..\src\Sigil.Rendering\Sigil.Rendering.csproj" />
   </ItemGroup>
 
